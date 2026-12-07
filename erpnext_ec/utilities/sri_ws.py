@@ -16,6 +16,7 @@ import requests
 #from erpnext_ec.utilities.encryption import *
 from erpnext_ec.utilities.signature_tool import *
 from erpnext_ec.utilities.sri_settings import get_sri_settings, firmar_xml
+from erpnext_ec.utilities.sri_http import post_sri
 from erpnext_ec.utilities.xml_builder import *
 from erpnext_ec.utilities.xades_tool_v4 import *
 
@@ -425,8 +426,7 @@ def validaComprobanteSuds(xml_string):
 	</ec:validarComprobante>
 </soapenv:Body>
 </soapenv:Envelope>""".format(xml_string)
-	headers = {"Content-Type": "text/xml"}
-	return requests.post(api_url, data=body, verify=False, stream=True, headers=headers, timeout=60)
+	return post_sri(api_url, body, 60)
 
 def validaComprobante(sri_environment, base64_string, server_timeout):	
 	#Ambiente pruebas por defecto
@@ -448,11 +448,7 @@ def validaComprobante(sri_environment, base64_string, server_timeout):
 
 	#print(body)
 
-	headers = {
-		"Content-Type": "text/xml"
-	}
-	
-	response = requests.post(api_url, data=body, verify=False, stream=True, headers= headers, timeout=server_timeout)
+	response = post_sri(api_url, body, server_timeout)
 
 	#tree = ET.ElementTree(ET.fromstring(response.text))	
 	#print(tree.find('RespuestaRecepcionComprobante').find('estado'))
@@ -476,11 +472,7 @@ def autorizacionComprobante(sri_environment, claveAccesoComprobante, server_time
    </soapenv:Body>
 </soapenv:Envelope>""".format(claveAccesoComprobante)
 
-	headers = {
-		"Content-Type": "text/xml"
-	}
-	
-	response = requests.post(api_url, data=body, verify=False, stream=True, headers= headers, timeout=server_timeout)
+	response = post_sri(api_url, body, server_timeout)
 	return response
 
 def processAuthorization(doc_data, 
