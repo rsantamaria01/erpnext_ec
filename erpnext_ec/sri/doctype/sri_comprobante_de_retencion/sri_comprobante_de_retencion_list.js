@@ -161,7 +161,7 @@ frappe.listview_settings[DocTypeErpNext].button = {
     get_label()
     {
         //old return __('<svg class="icon icon-sm" style=""><use class="" href="#icon-mark-as-read"></use></svg>');
-        return __('<i class="fa fa-play"></i>');
+        return frappe.utils.icon('send', 'sm');
     },
     get_description(doc) 
     {
@@ -169,7 +169,7 @@ frappe.listview_settings[DocTypeErpNext].button = {
     },
     action(doc) 
     {
-        var actionButton = $('.list-actions > .btn-action[data-name="' + doc.name + '"]');
+        var actionButton = GetSriListButton(doc.name);
         //console.log($(actionButton).attr('endRender'));
 
         if ($(actionButton).attr('endRender') != 'true') 

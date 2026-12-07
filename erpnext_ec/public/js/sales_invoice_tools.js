@@ -26,7 +26,7 @@ function resolveFromExternal(r, doc, btnProcess)
 		$(btnProcess).parent().find('.custom-animation').remove();
 		$(btnProcess).parent().append(`
 		<button class="btn btn-xs btn-default" data-name="` + doc.name + `" title="Enviar por email" onclick="event.stopPropagation(); document.Website.SendEmail('` + doc.name + `'); ">                					
-			<i class="fa fa-paper-plane"></i></button>`);
+			${frappe.utils.icon('mail', 'sm')}</button>`);
 
 		frappe.show_alert({
 			message: __(`Documento ${doc.name} procesado <br>Nueva clave de acceso SRI: ` + newNumeroAutorizacion),
@@ -134,7 +134,7 @@ function resolveFromInternal(r, doc, btnProcess)
 			$(btnProcess).parent().find('.custom-animation').remove();
 			$(btnProcess).parent().append(`
 			<button class="btn btn-xs btn-default" data-name="` + doc.name + `" title="Enviar por email" onclick="event.stopPropagation(); document.Website.SendEmail('` + doc.name + `'); ">                					
-				<i class="fa fa-paper-plane"></i></button>`);
+				${frappe.utils.icon('mail', 'sm')}</button>`);
 
 			var alert_message = `Documento ${doc.name} procesado <br>Nueva clave de acceso SRI: ` + newNumeroAutorizacion;
 			
@@ -271,7 +271,7 @@ function SendSalesInvoiceToSri(documentIsReady, document_preview, doc)
 					indicator: 'green'
 				}, 7);
 
-				var btnProcess = $('.list-actions button[data-name="' + doc.name + '"]').parent().find('.btn-action');
+				var btnProcess = GetSriListButton(doc.name);
 				//Oculta el botón
 				$(btnProcess).hide();
 				//Muestra animación de carga

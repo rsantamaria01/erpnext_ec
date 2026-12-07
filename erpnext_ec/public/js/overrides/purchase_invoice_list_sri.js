@@ -211,11 +211,11 @@ frappe.listview_settings['Purchase Invoice'] = {
    onload: function(listview) {
         //listview.page.add_action_item(__("Actions 222"));
 
-        listview.page.add_inner_button('<i class="fa fa-upload"></i> Importar del SRI', function() {
+        listview.page.add_inner_button(__('Importar del SRI'), function() {
         UploadFromSriBuild(listview);
        });
 
-        listview.page.set_secondary_action('<i class="fa fa-plus"></i> Liq. de Compra', function() {            
+        listview.page.set_secondary_action(__('Liq. de Compra'), function() {            
             frappe.session.default_is_purchase_settlement = 1;
             frappe.new_doc('Purchase Invoice', {
                 'is_purchase_settlement': 1
@@ -255,7 +255,7 @@ frappe.listview_settings[doctype_customized].button = {
     },
     get_label() 
     {
-        return __('<i class="fa fa-play"></i>');
+        return frappe.utils.icon('send', 'sm');
     },
     get_description(doc) 
     {
@@ -263,7 +263,7 @@ frappe.listview_settings[doctype_customized].button = {
     },
     action(doc) 
     {
-        var actionButton = $('.list-actions > .btn-action[data-name="' + doc.name + '"]');
+        var actionButton = GetSriListButton(doc.name);
 
         if ($(actionButton).attr('endRender') != 'true') {
             frappe.show_alert({

@@ -14,7 +14,7 @@ frappe.listview_settings[doctype_customized].button = {
     },
     get_label() 
     {
-        return __('<i class="fa fa-play"></i>');
+        return frappe.utils.icon('send', 'sm');
     },
     get_description(doc) 
     {
@@ -22,7 +22,7 @@ frappe.listview_settings[doctype_customized].button = {
     },
     action(doc) 
     {
-        var actionButton = $('.list-actions > .btn-action[data-name="' + doc.name + '"]');
+        var actionButton = GetSriListButton(doc.name);
 
         if ($(actionButton).attr('endRender') != 'true') {
             frappe.show_alert({

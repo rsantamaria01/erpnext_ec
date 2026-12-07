@@ -32,6 +32,13 @@ function PrepareDocumentForSendV2(doc, DocTypeErpNext)
 }
 
 
+// Botón de acción de una fila de la lista. Frappe 16 quitó el contenedor
+// .list-actions, así que se busca sólo por clase y nombre del documento.
+function GetSriListButton(docName)
+{
+	return $('.btn-action').filter(function() { return $(this).attr('data-name') === docName; });
+}
+
 function SetupCustomButtons(doc, DocTypeErpNext)
 {
     setTimeout(
@@ -49,12 +56,9 @@ function SetupCustomButtons(doc, DocTypeErpNext)
             var docApi = await frappe.db.get_doc(DocTypeErpNext, doc.name);
             
             //Lograr que sea visible en mobile
-            $('.list-actions').parent().removeClass('hidden-md');
-            $('.list-actions').parent().removeClass('hidden-xs');
-            $('.list-actions').parent().parent().removeClass('hidden-xs');
-            //
-
-            var actionButton = $('.list-actions > .btn-action[data-name="' + doc.name + '"]');
+            // y que el menú desplegable no quede recortado por la columna
+            var actionButton = GetSriListButton(doc.name);
+            $(actionButton).closest('.list-row-col').removeClass('hidden-xs ellipsis');
 
             $(actionButton).removeClass('btn-default');
             $(actionButton).addClass('btn-warning');
@@ -98,7 +102,7 @@ function SetupCustomButtons(doc, DocTypeErpNext)
                 //Se agrega el botón de envío
                 $(actionButton).parent().append(`
                     <button class="btn btn-xs btn-default" data-name="` + doc.name + `" title="Enviar por email" onclick="event.stopPropagation(); document.Website.SendEmail('` + doc.name + `'); ">
-    					<i class="fa fa-paper-plane"></i>
+    					${frappe.utils.icon('mail', 'sm')}
     				</button>
                 `);
 
@@ -112,14 +116,14 @@ function SetupCustomButtons(doc, DocTypeErpNext)
   <a class="btn btn-secondary dropdown-toggle btn-xs" href="#" role="button" id="dropdownMenuLink" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
   </a>
   <div class="dropdown-menu" aria-labelledby="dropdownMenuLink">
-    <a class="dropdown-item" href="javascript:document.Website.DownloadXml_v2('` + doc.name + `'); "><i class="fa fa-file-code-o" aria-hidden="true"></i> Xml ${doc.name}</a>
-	<a class="dropdown-item" href="javascript:document.Website.DownloadPdf_v2('` + doc.name + `'); "><i class="fa fa-file-pdf-o" aria-hidden="true"></i> Pdf ${doc.name}</a>    
-    <a class="dropdown-item hide" href="javascript:document.Website.DownloadXml('` + doc.name + `'); "><i class="fa fa-file-code-o" aria-hidden="true"></i> Xml ${doc.name}</a>
-    <a class="dropdown-item hide" href="javascript:document.Website.DownloadPdf('` + doc.name + `'); "><i class="fa fa-file-pdf-o" aria-hidden="true"></i> Pdf ${doc.name}</a>
+    <a class="dropdown-item" href="javascript:document.Website.DownloadXml_v2('` + doc.name + `'); ">${frappe.utils.icon('file-code', 'sm')} Xml ${doc.name}</a>
+	<a class="dropdown-item" href="javascript:document.Website.DownloadPdf_v2('` + doc.name + `'); ">${frappe.utils.icon('file-text', 'sm')} Pdf ${doc.name}</a>    
+    <a class="dropdown-item hide" href="javascript:document.Website.DownloadXml('` + doc.name + `'); ">${frappe.utils.icon('file-code', 'sm')} Xml ${doc.name}</a>
+    <a class="dropdown-item hide" href="javascript:document.Website.DownloadPdf('` + doc.name + `'); ">${frappe.utils.icon('file-text', 'sm')} Pdf ${doc.name}</a>
     <div class="dropdown-divider documentation-links"></div>
-	<a class="dropdown-item" href="javascript:document.Website.ShowInfo('` + doc.name + `'); "><i class="fa fa-info-circle" aria-hidden="true"></i> Ver información</a>
+	<a class="dropdown-item" href="javascript:document.Website.ShowInfo('` + doc.name + `'); ">${frappe.utils.icon('info', 'sm')} Ver información</a>
 	<div class="dropdown-divider documentation-links ${test_mode}"></div>
-	<a class="dropdown-item ${test_mode}" href="javascript:document.Website.DownloadXmlSigned('` + doc.name + `'); "><i class="fa fa-file-code-o" aria-hidden="true"></i> Xml Signed ${doc.name}</a>
+	<a class="dropdown-item ${test_mode}" href="javascript:document.Website.DownloadXmlSigned('` + doc.name + `'); ">${frappe.utils.icon('file-code', 'sm')} Xml Signed ${doc.name}</a>
   </div>
 </div>
 `;
@@ -165,7 +169,7 @@ function SetListSriButtons(DocTypeErpNext)
 		get_label() 
 		{
 			//old return __('<svg class="icon icon-sm" style=""><use class="" href="#icon-mark-as-read"></use></svg>');
-			return __('<i class="fa fa-play"></i>');
+			return frappe.utils.icon('send', 'sm');
 		},
 		get_description(doc) 
 		{
@@ -173,7 +177,7 @@ function SetListSriButtons(DocTypeErpNext)
 		},
 		action(doc) 
 		{
-			var actionButton = $('.list-actions > .btn-action[data-name="' + doc.name + '"]');
+			var actionButton = GetSriListButton(doc.name);
 			//console.log($(actionButton).attr('endRender'));
 
 			if ($(actionButton).attr('endRender') != 'true') {
@@ -214,7 +218,7 @@ function SetFormSriButtons(frm, DocTypeErpNext)
 
 	if(allowSendSri(frm.doc))
 	{
-		frm.add_custom_button(__('<i class="fa fa-play"></i> Enviar al SRI'), function() {
+		frm.add_custom_button(__('Enviar al SRI'), function() {
 			// When this button is clicked, do this            
 			console.log(frm.doc);
 			console.log("Cargado Script add_custom_button ----cambiado");
@@ -225,7 +229,7 @@ function SetFormSriButtons(frm, DocTypeErpNext)
 		},);
 	}
 
-	frm.add_custom_button(__('<i class="fa fa-file-code-o"></i> Descargar XML'), function() 
+	frm.add_custom_button(__('Descargar XML'), function() 
 	{
 		//frappe.show_alert({
 		//	message: __(`${frm.doc.name} Implementación requerida.`),
@@ -238,12 +242,12 @@ function SetFormSriButtons(frm, DocTypeErpNext)
 		//document.Website.DownloadXml('` + frm.doc.name + `');
 		document.Website.DownloadXml_v2(frm.doc.name);
 
-	},__('<svg class="icon  icon-sm" style=""><use class="" href="#icon-organization"></use></svg>Sri')); //NO SOPORTA AWESOME ICONS
+	},__('SRI'));
 
-	frm.add_custom_button(__('<i class="fa fa-file-pdf-o"></i> Descargar PDF'), function() 
+	frm.add_custom_button(__('Descargar PDF'), function() 
 	{		
 		document.Website.DownloadPdf_v2(frm.doc.name);
-	},__('<svg class="icon  icon-sm" style=""><use class="" href="#icon-organization"></use></svg>Sri'));
+	},__('SRI'));
 }
 
 async function GetFullCompanySri(def_company)

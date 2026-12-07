@@ -24,7 +24,7 @@ frappe.ui.form.on('SRI Establecimiento', {
 
 frappe.listview_settings['SRIEstablecimiento'] = {
     onload: function (listview) {
-		var buttonObj = listview.page.add_inner_button('<i class="fa fa-file"></i> Crear datos SRI', function() {
+		var buttonObj = listview.page.add_inner_button(__('Crear datos SRI'), function() {
             AccountSriBuild(listview);
            });        
 	},   

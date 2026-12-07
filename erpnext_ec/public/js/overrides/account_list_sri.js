@@ -42,7 +42,7 @@ frappe.treeview_settings["Account"] = frappe.treeview_settings["Account"] || {};
         if (_account_tree_onload) {
             _account_tree_onload(treeview);
         }
-        treeview.page.add_inner_button('<i class="fa fa-file"></i> Crear datos SRI', function () {
+        treeview.page.add_inner_button(__('Crear datos SRI'), function () {
             AccountSriBuild(treeview);
         });
     };
