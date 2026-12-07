@@ -108,12 +108,13 @@
     <th style="width:13% !important;" class="r">Total</th>
   </tr>
   {% for it in doc.items %}
+  {% set sri = b['items'][loop.index0] if b.ivaIncluido else none %}
   <tr>
     <td>{{ it.item_code }}</td>
     <td class="r">{{ '%g' % (it.qty|abs) }}</td>
     <td>{{ it.item_name }}{% if it.description and it.description|striptags != it.item_name %}<br/><span style="color:#57606a !important;">{{ it.description|striptags|truncate(120) }}</span>{% endif %}</td>
-    <td class="r">{{ '{:,.2f}'.format((it.price_list_rate if it.price_list_rate else it.net_rate)|abs) }}</td>
-    <td class="r">{{ '{:,.2f}'.format(((it.discount_amount or 0) * it.qty)|abs) }}</td>
+    <td class="r">{{ '{:,.2f}'.format((sri.precioUnitario if sri else (it.price_list_rate if it.price_list_rate else it.net_rate))|abs) }}</td>
+    <td class="r">{{ '{:,.2f}'.format((((sri.discount_amount if sri else it.discount_amount) or 0) * it.qty)|abs) }}</td>
     <td class="r">{{ '{:,.2f}'.format(it.net_amount|abs) }}</td>
   </tr>
   {% endfor %}

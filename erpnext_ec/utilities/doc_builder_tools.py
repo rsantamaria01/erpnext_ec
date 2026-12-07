@@ -11,6 +11,7 @@ from types import SimpleNamespace
 import requests
 from erpnext_ec.utilities.encryption import encrypt_string
 from erpnext_ec.utilities.sri_identificacion import datos_comprador
+from erpnext_ec.utilities.sri_iva_incluido import separar_iva_incluido
 
 import urllib3
 urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
@@ -503,10 +504,15 @@ def get_full_items(doc_name, doc_parent):
 
     if (items):
         for item in items:
+            item.precioUnitario = item.base_price_list_rate #rate #precio del item
+
+        # Con IVA incluido en el precio, el SRI necesita los valores sin IVA
+        separar_iva_incluido(doc_parent, items)
+
+        for item in items:
             item.impuestos = []
             total_items_discount += item.discount_amount
 
-            item.precioUnitario = item.base_price_list_rate #rate #precio del item
             item.precioTotalSinImpuesto = item.base_net_amount #subtotal del item
 
             # Ficha Técnica SRI 2.33/2.34 - Anexos 23 y 25: codigoAuxiliar obligatorio

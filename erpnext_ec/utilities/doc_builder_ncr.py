@@ -195,7 +195,7 @@ def build_doc_ncr_sri(data_object):
                 "codigoInterno": item.item_code,
                 "descripcion": item.description.upper(),
                 "cantidad": abs(item.qty),
-                "precioUnitario": "{:.2f}".format(abs(item.precioUnitario)),
+                "precioUnitario": ("{:.6f}" if data_object.get("ivaIncluido") else "{:.2f}").format(abs(item.precioUnitario)),
                 "descuento": "{:.2f}".format(abs(item.qty * item.discount_amount)),
                 "precioTotalSinImpuesto": "{:.2f}".format(abs(item.precioTotalSinImpuesto)),
                 "impuestos": impuestos
