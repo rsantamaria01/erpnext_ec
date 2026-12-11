@@ -315,7 +315,7 @@ function validationSri_wh(doc)
 
 			for(i=0; i < r.message.alerts.length; i++)
 			{				
-				data_alert += document.Website.CreateAlertItem(r.message.alerts[i].description);
+				data_alert += document.Website.CreateAlertItem(r.message.alerts[i].description, r.message.alerts[i].type);
 			}
 
 			data_alert += '</table>'

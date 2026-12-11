@@ -64,7 +64,7 @@ function showEvalSriSettings(changeStatus)
           
           for(i=0; i < r.message.groups[ig].alerts.length; i++)
             {				
-              data_header += document.Website.CreateAlertItem(r.message.groups[ig].alerts[i].description);
+              data_header += document.Website.CreateAlertItem(r.message.groups[ig].alerts[i].description, r.message.groups[ig].alerts[i].type);
             }
 
         data_header += '</table>';
